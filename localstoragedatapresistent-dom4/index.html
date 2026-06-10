@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Bookmark Manager</title>
+</head>
+<body>
+<div class="container">
+    <h1>Bookmark Manager</h1> 
+    <h2>Add New Bookmark</h2>
+    <div class="form-group">
+        <label for="title-input">Website Title:</label>
+        <input type="text" id="title-input">
+    </div>
+    <div class="form-group">
+        <label for="url-input">Website URL:</label>
+    <input type="url" id="url-input" placeholder="https://example.com">
+    </div>
+    <div class="form-group">
+        <label for="category-select">Category:</label>
+        <select id="category-select">
+            <option value="Work">Work</option>
+            <option value="study">Study</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+    <button id="add-btn">Add Bookmark</button>
+    <div class="filter-section">
+        <h2>Filter bookmarks</h2>
+        <div class="filter-btns">
+                     <button class="filter-btn active" data-category="All">All</button>
+           <button class="filter-btn" data-category="Work">Work</button>
+                   <button class="filter-btn" data-category="Study">Study</button>
+                 <button class="filter-btn" data-category="Entertainment">Entertainment</button>
+                          <button class="filter-btn" data-category="Other">Other</button>
+    </div>
+</div>
+<h2>Your Bookmarks</h2>
+<ul id="bookmark-list"></ul>
+<div class="empty" id="empty-msg">No bookmarks found.</div>
+<script src="script.js"></script>
+</body>
+</html>

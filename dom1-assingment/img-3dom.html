@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery</title>
+  <style>
+    body {
+      background-color: rgb(125, 70, 79);
+    }
+  </style>
+</head>
+<body>
+<h2>IMAGE GALLERY</h2>
+  <img id="mainImage" src="image1.jpg" alt="First Image" width="250" height="400">
+  <p id="caption">This is image 1!</p>
+
+  <script>
+    //change img src
+document.getElementById("mainImage").src="image2.jpg"
+let caption=Document.getElementById("caption");
+caption.textContent="This is image 2!";
+caption.style.color="teal";
+
+  </script>
+</body>
+</html>

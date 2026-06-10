@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorite Books</title>
+  <style>
+    body {
+      background-color: pink;
+      position: relative;
+    }
+    h1 {
+      color:aliceblue
+    }
+    #bookList {
+      color:brown;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+<h1>List Of Favorite Books</h1>
+  <ul id="bookList">
+    <!-- List of books will appear here -->
+  </ul>
+
+  <script>
+    const bookList = document.getElementById("bookList")
+    let books=["Book A-The Alchemist", "Book B-Atomic Habits", "Book C-1984", "Book D-Sapiens", "Book E-Deep Work"];
+    document.getElementById=("bookList")
+    for(i=0; i<=books.length; i++) {
+     const li= document.createElement("li")
+     li.textContent=books[i];
+     bookList.appendChild(li);
+    }
+  </script>
+</body>
+</html>

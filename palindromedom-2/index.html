@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Checker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .description {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        #text-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #check-btn {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        #check-btn:hover {
+            background-color: #0b5ed7;
+        }
+
+        #result {
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 500;
+            min-height: 24px;
+        }
+
+        .result-yes {
+            color: #198754;
+        }
+
+        .result-no {
+            color: #dc3545;
+        }
+
+        .examples {
+            background-color: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .examples h3 {
+            color: #0d6efd;
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .examples ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .examples li {
+            color: #333;
+            font-size: 15px;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .examples li:before {
+            content: "◦";
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Palindrome<br>Checker</h1>
+        <p class="description">
+            A palindrome is a word, phrase, number, or sequence that reads the same backward as forward (ignoring spaces, punctuation, and capitalization).
+        </p>
+        
+        <div class="input-group">
+            <input type="text" id="text-input" placeholder="Enter a word or phrase...">
+            <button id="check-btn">Check</button>
+        </div>
+
+        <div id="result"></div>
+
+        <div class="examples">
+            <h3>Examples of palindromes:</h3>
+            <ul>
+                <li>racecar</li>
+                <li>madam</li>
+                <li>A man, a plan, a canal: Panama</li>
+                <li>Taco cat</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const textInput = document.getElementById("text-input");
+        const checkBtn = document.getElementById("check-btn");
+         const resultDiv = document.getElementById("result");
+
+        function isPalindrome(str) {
+            // Remove all non-alphanumeric characters and convert to lowercase
+            const cleanStr = str.replace(/[^a-z0-9]/gi, '').toLowerCase();
+            
+            // Check if empty after cleaning
+            if (cleanStr.length === 0) {
+                return false;
+            }
+            
+            // Compare with reversed version
+            const reversedStr = cleanStr.split('').reverse().join('');
+            return cleanStr === reversedStr;
+        }
+
+        function checkPalindrome() {
+            const inputValue = textInput.value;
+            
+            if (inputValue.trim() === "") {
+                resultDiv.textContent = "Please enter a value";
+                resultDiv.className = "result-no";
+                return;
+            }
+
+            if (isPalindrome(inputValue)) {
+                resultDiv.textContent = '${inputValue} is a palindrome';
+                resultDiv.className = "result-yes";
+            } else {
+                resultDiv.textContent =' ${inputValue} is not a palindrome';
+                resultDiv.className = "result-no";
+            }
+        }
+
+        // Check on button click
+        checkBtn.addEventListener("click", checkPalindrome);
+
+        // Check on Enter key press
+        textInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPalindrome();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+    }
+    .container {
+      width: 80%;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    h1 { text-align: center; }
+    button {                                                 
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .add-btn { background: #2d6cdf; color: white; }
+    .borrow { background: green; color: white; }
+    .remove { background: red; color: white; }
+    .book {
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      width: 45%;
+      display: inline-block;
+      vertical-align: top;
+    }
+    #form { display: none; margin-top: 20px; }
+    input, select {
+      padding: 5px;
+      margin: 5px;
+      width: 45%;
+    }
+  </style>
+</head>
+<body><div class="container">
+  <h1>Simple Library System</h1><button class="add-btn" id="toggleForm">Add New Book</button>
+
+  <div id="form">
+    <h3>Add New Book</h3>
+    <input type="text" id="title" placeholder="Title">
+    <input type="text" id="author" placeholder="Author"><br>
+    <select id="type">
+      <option>Physical Book</option>
+      <option>Digital Book</option>
+    </select><br>
+    <button class="add-btn" id="addBook">Add Book</button>
+  </div>  <h3>Book Collection</h3>
+  <div id="books"></div>
+</div><script>
+let books = [
+  {title: "To Kill a Mockingbird", author: "Harper Lee", available: true},
+  {title: "1984", author: "George Orwell", available: true},
+  {title: "The Great Gatsby", author: "F. Scott Fitzgerald", available: true},
+  {title: "Pride and Prejudice", author: "Jane Austen", available: true}
+];
+
+const booksDiv = document.getElementById("books");
+
+function displayBooks() {
+  booksDiv.innerHTML = "";
+
+  books.forEach((book, index) => {
+    const div = document.createElement("div");
+    div.className = "book";
+
+    div.innerHTML = `
+      <h4>${book.title}</h4>
+      <p>Author: ${book.author}</p>
+      <p>Status: ${book.available ? "Available" : "Borrowed"}</p>
+      <button class="borrow">${book.available ? "Borrow" : "Return"}</button>
+      <button class="remove">Remove</button>
+    `;
+
+    // Borrow button
+    div.querySelector(".borrow").addEventListener("click", () => {
+      if (book.available) {
+        let name = prompt("Enter your name:");
+        if (name) {
+          book.available = false;
+        }
+      } else {
+        book.available = true;
+      }
+      displayBooks();
+    });
+
+    // Remove button
+    div.querySelector(".remove").addEventListener("click", () => {
+      if (confirm("Are you sure you want to remove this book?")) {
+        books.splice(index, 1);
+        displayBooks();
+      }
+    });
+
+    booksDiv.appendChild(div);
+  });
+}
+
+// Toggle form
+const form = document.getElementById("form");
+document.getElementById("toggleForm").addEventListener("click", () => {
+  form.style.display = form.style.display === "none" ? "block" : "none";
+});
+
+// Add book
+document.getElementById("addBook").addEventListener("click", () => {
+  const title = document.getElementById("title").value;
+  const author = document.getElementById("author").value;
+
+  if (title && author) {
+    books.push({title, author, available: true});
+    displayBooks();
+
+    document.getElementById("title").value = "";
+    document.getElementById("author").value = "";
+  } else {
+    alert("Please fill all fields");
+  }
+});
+
+// Initial load
+displayBooks();
+</script></body>
+</html>
